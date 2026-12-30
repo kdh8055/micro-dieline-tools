@@ -87,7 +87,7 @@
       value: p.id,
       label: p.label,
       meta: p.meta,
-      dim: p.dim
+      dim: fmtBoxTriple(p.L, p.W, p.H)
     }));
     items.push({
       value: 'custom',
@@ -105,7 +105,11 @@
         selectedValue: curVal,
         onSelect: (picked) => {
           const preset = DL.PRESETS.find((p) => p.id === picked);
-          if (!preset) return;
+          if (!preset) {
+            state.presetId = 'custom';
+            saveState();
+            return;
+          }
           state.presetId = preset.id;
           state.boxStyle = preset.boxStyle;
           state.L = preset.L;
@@ -335,7 +339,10 @@
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `MicroStudio_Dieline_${state.boxStyle.toUpperCase()}_${Math.round(state.L)}x${Math.round(state.W)}x${Math.round(state.H)}mm.json`;
+    const dimSlug = state.unit === 'in'
+      ? `${(state.L / MM_PER_IN).toFixed(2)}x${(state.W / MM_PER_IN).toFixed(2)}x${(state.H / MM_PER_IN).toFixed(2)}in`
+      : `${Math.round(state.L)}x${Math.round(state.W)}x${Math.round(state.H)}mm`;
+    a.download = `MicroStudio_Dieline_${state.boxStyle.toUpperCase()}_${dimSlug}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1500);
     showToast(t('toastSaved'));

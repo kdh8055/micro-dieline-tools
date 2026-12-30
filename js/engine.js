@@ -688,11 +688,14 @@
       const { x: px, y: py, w: pw, h: ph, margin, label } = paperRect;
       const fits = (flatW <= pw - margin * 2) && (flatH <= ph - margin * 2);
       const col = fits ? scheme.paperOk : scheme.paperWarn;
+      const paperSpec = unit === 'in'
+        ? `${label} (${(pw / MM_PER_IN).toFixed(2)}×${(ph / MM_PER_IN).toFixed(2)}" · ${(margin / MM_PER_IN).toFixed(2)}" margin)`
+        : `${label} (${f(pw)}×${f(ph)}mm · ${margin}mm margin)`;
       paperGuideMarkup = `
   <g id="PAPER_GUIDE" fill="none">
     <rect x="${f(px)}" y="${f(py)}" width="${f(pw)}" height="${f(ph)}" stroke="${col}" stroke-width="${f(Math.max(0.14, cutSw * 0.9))}" stroke-dasharray="3.2,2.0" opacity="0.55" />
     <rect x="${f(px + margin)}" y="${f(py + margin)}" width="${f(pw - margin * 2)}" height="${f(ph - margin * 2)}" stroke="${col}" stroke-width="${f(Math.max(0.09, cutSw * 0.55))}" stroke-dasharray="1.4,1.4" opacity="0.35" />
-    <text x="${f(px + pw - 3)}" y="${f(py + ph - 2.6)}" fill="${col}" font-family="Inter" font-size="3.0" font-weight="600" text-anchor="end" opacity="0.78">${label} (${f(pw)}×${f(ph)}mm · 10mm margin)</text>
+    <text x="${f(px + pw - 3)}" y="${f(py + ph - 2.6)}" fill="${col}" font-family="Inter" font-size="3.0" font-weight="600" text-anchor="end" opacity="0.78">${paperSpec}</text>
   </g>`;
     }
 
