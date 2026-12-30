@@ -799,7 +799,9 @@
   </g>`;
     }
 
-    const svgString = `<svg xmlns="http://www.w3.org/2000/svg" width="${f(totalW)}mm" height="${f(totalH)}mm" viewBox="0 0 ${f(totalW)} ${f(totalH)}">
+    const svgWAttr = unit === 'in' ? `${(totalW / MM_PER_IN).toFixed(4)}in` : `${f(totalW)}mm`;
+    const svgHAttr = unit === 'in' ? `${(totalH / MM_PER_IN).toFixed(4)}in` : `${f(totalH)}mm`;
+    const svgString = `<svg xmlns="http://www.w3.org/2000/svg" width="${svgWAttr}" height="${svgHAttr}" viewBox="0 0 ${f(totalW)} ${f(totalH)}">
   <rect data-preview-bg="true" x="0" y="0" width="${f(totalW)}" height="${f(totalH)}" fill="#ffffff" />${paperGuideMarkup}${bleedMarkup}
   <g id="FOLD_LINES" fill="none" stroke="${scheme.fold}" stroke-width="${foldSw}" stroke-dasharray="1.8,1.2">
     ${foldLines.join('\n    ')}

@@ -250,6 +250,11 @@
     if (scope) {
       scope.textContent = t('dlScopeFmt', { flat: flatStr, box: boxStr });
     }
+
+    const badgeSvgEdit = $('badgeSvgEdit');
+    if (badgeSvgEdit) {
+      badgeSvgEdit.textContent = state.unit === 'in' ? 'in Vector' : 'mm Vector';
+    }
   }
 
   /* Main Render Pipeline */
@@ -549,6 +554,25 @@
     wireControls();
     render(true);
 
+    // Upgrade terse MicroExport "Done (...)" status text into friendly localized notes (12호기 style)
+    const statusMap = [
+      ['pdfStatus', 'dlNotePdf'],
+      ['jpgStatus', 'dlNoteJpg'],
+      ['svgEditStatus', 'dlNoteSvgEdit'],
+      ['svgOutlineStatus', 'dlNoteSvgOut']
+    ];
+    statusMap.forEach(([elId, i18nKey]) => {
+      const el = $(elId);
+      if (!el) return;
+      const obs = new MutationObserver(() => {
+        const txt = (el.textContent || '').trim();
+        if (/^Done\b/i.test(txt)) {
+          el.textContent = t(i18nKey, { unit: state.unit === 'in' ? 'inch' : 'mm' });
+        }
+      });
+      obs.observe(el, { childList: true, characterData: true, subtree: true });
+    });
+
     if (window.MicroExport && window.MicroExport.wireModal) {
       window.MicroExport.wireModal({
         getPages: () => {
@@ -558,6 +582,12 @@
         },
         getPrefix: () => {
           const st = state.boxStyle.toUpperCase();
+          if (state.unit === 'in') {
+            const li = (state.L / MM_PER_IN).toFixed(2);
+            const wi = (state.W / MM_PER_IN).toFixed(2);
+            const hi = (state.H / MM_PER_IN).toFixed(2);
+            return `MicroStudio_BoxDieline_${st}_${li}x${wi}x${hi}in`;
+          }
           return `MicroStudio_BoxDieline_${st}_${Math.round(state.L)}x${Math.round(state.W)}x${Math.round(state.H)}mm`;
         },
         fontUrlMap: {
