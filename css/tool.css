@@ -212,22 +212,19 @@
   --dl-bleed: #00A651;
 }
 
-/* Inline Dashed Mini-Swatch before Bleed Line Checkbox */
+/* Inline Dashed Mini-Swatch before Bleed Line Checkbox (pixel-exact SVG pills) */
 .check-row-with-swatch {
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
-.chk-dash-swatch {
-  width: 15px;
-  height: 3.5px;
-  border-radius: 1.5px;
-  display: inline-block;
+.chk-dash-svg {
+  display: block;
   flex-shrink: 0;
-  background: repeating-linear-gradient(90deg, var(--dl-bleed) 0 3.5px, transparent 3.5px 5.75px);
+  fill: var(--dl-bleed);
 }
 
-/* 4. Compact SVG Layer Legend Strip (24x4px, exact symmetric 3-dash pattern + space-between) */
+/* 4. Compact SVG Layer Legend Strip (24x4px pixel-exact SVG pills + space-between) */
 .layer-legend {
   display: flex;
   align-items: center;
@@ -247,22 +244,13 @@
   gap: 7px;
   white-space: nowrap;
 }
-.legend-swatch {
-  width: 24px;
-  height: 4px;
-  border-radius: 2px;
-  display: inline-block;
+.legend-svg {
+  display: block;
   flex-shrink: 0;
 }
-.legend-swatch.cut {
-  background: var(--dl-cut);
-}
-.legend-swatch.fold {
-  background: repeating-linear-gradient(90deg, var(--dl-fold) 0 6px, transparent 6px 9px);
-}
-.legend-swatch.bleed {
-  background: repeating-linear-gradient(90deg, var(--dl-bleed) 0 6px, transparent 6px 9px);
-}
+.legend-svg.cut { fill: var(--dl-cut); }
+.legend-svg.fold { fill: var(--dl-fold); }
+.legend-svg.bleed { fill: var(--dl-bleed); }
 
 /* 5. Toolbar Printer Fit Pill (exact 2호기 .toolbar-scan-badge DNA) */
 .toolbar-fit-badge {

@@ -295,7 +295,10 @@
           <div class="check-list">
             <label class="check-row">
               <input type="checkbox" id="chkBleed" checked />
-              <span class="check-row-text check-row-with-swatch"><span class="chk-dash-swatch" aria-hidden="true"></span><span data-i18n="chkBleed">Bleed Line</span></span>
+              <span class="check-row-text check-row-with-swatch">
+                <svg class="chk-dash-svg" viewBox="0 0 18 4" width="18" height="4" aria-hidden="true"><rect x="0" y="0.5" width="4" height="3" rx="1.5"/><rect x="7" y="0.5" width="4" height="3" rx="1.5"/><rect x="14" y="0.5" width="4" height="3" rx="1.5"/></svg>
+                <span data-i18n="chkBleed">Bleed Line</span>
+              </span>
             </label>
             <label class="check-row detail-only">
               <input type="checkbox" id="chkThumbNotch" checked />
@@ -322,9 +325,18 @@
           </div>
 
           <div class="layer-legend" aria-label="SVG Layer Color Legend">
-            <span class="legend-item"><span class="legend-swatch cut"></span><span data-i18n="legendCut">Cut</span></span>
-            <span class="legend-item"><span class="legend-swatch fold"></span><span data-i18n="legendFold">Fold</span></span>
-            <span class="legend-item"><span class="legend-swatch bleed"></span><span data-i18n="legendBleed">Bleed</span></span>
+            <span class="legend-item">
+              <svg class="legend-svg cut" viewBox="0 0 24 4" width="24" height="4" aria-hidden="true"><rect x="0" y="0" width="24" height="4" rx="2"/></svg>
+              <span data-i18n="legendCut">Cut</span>
+            </span>
+            <span class="legend-item">
+              <svg class="legend-svg fold" viewBox="0 0 24 4" width="24" height="4" aria-hidden="true"><rect x="0" y="0" width="6" height="4" rx="2"/><rect x="9" y="0" width="6" height="4" rx="2"/><rect x="18" y="0" width="6" height="4" rx="2"/></svg>
+              <span data-i18n="legendFold">Fold</span>
+            </span>
+            <span class="legend-item">
+              <svg class="legend-svg bleed" viewBox="0 0 24 4" width="24" height="4" aria-hidden="true"><rect x="0" y="0" width="6" height="4" rx="2"/><rect x="9" y="0" width="6" height="4" rx="2"/><rect x="18" y="0" width="6" height="4" rx="2"/></svg>
+              <span data-i18n="legendBleed">Bleed</span>
+            </span>
           </div>
         </section>
 
