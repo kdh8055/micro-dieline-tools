@@ -255,9 +255,14 @@
       scope.textContent = t('dlScopeFmt', { flat: flatStr, box: boxStr });
     }
 
+    const unitLabel = state.unit === 'in' ? 'inch' : 'mm';
     const badgeSvgEdit = $('badgeSvgEdit');
     if (badgeSvgEdit) {
-      badgeSvgEdit.textContent = state.unit === 'in' ? 'in Vector' : 'mm Vector';
+      badgeSvgEdit.textContent = `${unitLabel} Vector`;
+    }
+    const svgEditDesc = $('svgEditDesc');
+    if (svgEditDesc) {
+      svgEditDesc.textContent = t('svgEditDesc', { unit: unitLabel });
     }
   }
 
