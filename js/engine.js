@@ -472,10 +472,12 @@
       botP3 = yBot + b;
       botP4 = yBot + dustH + b;
     } else {
+      const sideW = x2 - x1;
+      const slbSideMax = sideW * 0.52 + clamp(sideW * 0.08, 2, 6);
       botP1 = yBot + slbExt + b;
-      botP2 = yBot + slbExt * 0.8 + b;
-      botP3 = yBot + slbExt * 0.8 + b;
-      botP4 = yBot + slbExt * 0.8 + b;
+      botP2 = yBot + slbSideMax + b;
+      botP3 = yBot + slbSideMax + b;
+      botP4 = yBot + slbSideMax + b;
     }
 
     const xGlueL = x0 - g - b;
@@ -789,9 +791,9 @@
     <rect x="${f(cx)}" y="${f(cy)}" width="${f(barW)}" height="5.5" fill="none" stroke="${scheme.dimAccent}" stroke-width="${calSw}" />
     <rect x="${f(cx)}" y="${f(cy)}" width="10" height="2.75" fill="${scheme.dimAccent}" />
     <rect x="${f(cx + 20)}" y="${f(cy)}" width="10" height="2.75" fill="${scheme.dimAccent}" />
-    <line x1="${f(cx + inW)}" y1="${f(cy - 1.2)}" x2="${f(cx + inW)}" y2="${f(cy + 6.7)}" stroke="${scheme.inch}" stroke-width="${calSw}" />
+    <line x1="${f(cx + inW)}" y1="${f(cy - 1.3)}" x2="${f(cx + inW)}" y2="${f(cy + 5.8)}" stroke="${scheme.inch}" stroke-width="${calSw}" />
+    <text x="${f(cx + inW)}" y="${f(cy - 1.9)}" fill="${scheme.inch}" font-family="Roboto Mono, monospace" font-size="2.3" font-weight="700" text-anchor="middle">1"</text>
     <text x="${f(cx)}" y="${f(cy + 8.6)}" fill="${scheme.dimAccent}" font-family="Roboto Mono, monospace" font-size="2.5" font-weight="700">0</text>
-    <text x="${f(cx + inW)}" y="${f(cy + 8.6)}" fill="${scheme.inch}" font-family="Roboto Mono, monospace" font-size="2.4" font-weight="700" text-anchor="middle">1"</text>
     <text x="${f(cx + barW)}" y="${f(cy + 8.6)}" fill="${scheme.dimAccent}" font-family="Roboto Mono, monospace" font-size="2.5" font-weight="700" text-anchor="end">30mm</text>
     <!-- Print Scale & Legend -->
     <text x="${f(legendX)}" y="${f(cy + 2.4)}" fill="${scheme.dimAccent}" font-size="2.9" font-weight="700">PRINT AT 100% / ACTUAL SIZE (DO NOT FIT TO PAGE)</text>
