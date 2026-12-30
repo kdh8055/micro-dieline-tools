@@ -467,9 +467,13 @@
     });
 
     // Note: MicroShell already binds .num-stepper .step-btn automatically.
-    // Open / Close Download Modal
+    // Open / Close Download Modal (always reset stale status notes from previous downloads)
     function openDownloadModal() {
       updateDynamicLabels();
+      ['pdfStatus', 'jpgStatus', 'svgEditStatus', 'svgOutlineStatus'].forEach((id) => {
+        const el = $(id);
+        if (el) { el.textContent = ''; el.style.display = 'none'; }
+      });
       const modal = $('downloadModal');
       if (modal) modal.classList.add('open');
     }
