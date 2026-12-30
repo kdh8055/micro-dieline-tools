@@ -67,7 +67,7 @@
     parts.push(`<line x1="${f(x1 - tick * 0.6)}" y1="${f(y + tick * 0.6)}" x2="${f(x1 + tick * 0.6)}" y2="${f(y - tick * 0.6)}" stroke="${color}" stroke-width="${f(sw * 1.2)}" />`);
     parts.push(`<line x1="${f(x2 - tick * 0.6)}" y1="${f(y + tick * 0.6)}" x2="${f(x2 + tick * 0.6)}" y2="${f(y - tick * 0.6)}" stroke="${color}" stroke-width="${f(sw * 1.2)}" />`);
     const textY = showGap ? (y + fontSize * 0.35) : (y + (extDir < 0 ? -1.4 : fontSize + 1.1));
-    parts.push(`<text x="${f(mid)}" y="${f(textY)}" fill="${color}" font-family="Roboto Mono, monospace" font-size="${f(fontSize)}" font-weight="${accent ? '700' : '500'}" text-anchor="middle">${label}</text>`);
+    parts.push(`<text x="${f(mid)}" y="${f(textY)}" fill="${color}" font-family="Roboto Mono" font-size="${f(fontSize)}" font-weight="${accent ? '700' : '500'}" text-anchor="middle">${label}</text>`);
     return parts.join('\n    ');
   }
 
@@ -96,7 +96,7 @@
     parts.push(`<line x1="${f(x - tick * 0.6)}" y1="${f(y1 + tick * 0.6)}" x2="${f(x + tick * 0.6)}" y2="${f(y1 - tick * 0.6)}" stroke="${color}" stroke-width="${f(sw * 1.2)}" />`);
     parts.push(`<line x1="${f(x - tick * 0.6)}" y1="${f(y2 + tick * 0.6)}" x2="${f(x + tick * 0.6)}" y2="${f(y2 - tick * 0.6)}" stroke="${color}" stroke-width="${f(sw * 1.2)}" />`);
     const tx = showGap ? x : (x + extDir * (fontSize + 1.4));
-    parts.push(`<text x="${f(tx)}" y="${f(mid)}" fill="${color}" font-family="Roboto Mono, monospace" font-size="${f(fontSize)}" font-weight="${accent ? '700' : '500'}" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 ${f(tx)} ${f(mid)})">${label}</text>`);
+    parts.push(`<text x="${f(tx)}" y="${f(mid)}" fill="${color}" font-family="Roboto Mono" font-size="${f(fontSize)}" font-weight="${accent ? '700' : '500'}" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 ${f(tx)} ${f(mid)})">${label}</text>`);
     return parts.join('\n    ');
   }
 
@@ -692,7 +692,7 @@
   <g id="PAPER_GUIDE" fill="none">
     <rect x="${f(px)}" y="${f(py)}" width="${f(pw)}" height="${f(ph)}" stroke="${col}" stroke-width="${f(Math.max(0.14, cutSw * 0.9))}" stroke-dasharray="3.2,2.0" opacity="0.55" />
     <rect x="${f(px + margin)}" y="${f(py + margin)}" width="${f(pw - margin * 2)}" height="${f(ph - margin * 2)}" stroke="${col}" stroke-width="${f(Math.max(0.09, cutSw * 0.55))}" stroke-dasharray="1.4,1.4" opacity="0.35" />
-    <text x="${f(px + pw - 3)}" y="${f(py + ph - 2.6)}" fill="${col}" font-family="Inter, sans-serif" font-size="3.0" font-weight="600" text-anchor="end" opacity="0.78">${label} (${f(pw)}×${f(ph)}mm · 10mm margin)</text>
+    <text x="${f(px + pw - 3)}" y="${f(py + ph - 2.6)}" fill="${col}" font-family="Inter" font-size="3.0" font-weight="600" text-anchor="end" opacity="0.78">${label} (${f(pw)}×${f(ph)}mm · 10mm margin)</text>
   </g>`;
     }
 
@@ -736,7 +736,7 @@
       }
 
       labelsMarkup = `
-  <g id="LABELS" fill="${scheme.label}" font-family="Inter, sans-serif" text-anchor="middle" opacity="0.74">
+  <g id="LABELS" fill="${scheme.label}" font-family="Inter" text-anchor="middle" opacity="0.74">
     ${labels.join('\n    ')}
   </g>`;
     }
@@ -786,15 +786,15 @@
       const boxSpecText = `${boxStyle.toUpperCase()} ${fmtVal(L, unit)}×${fmtVal(W, unit)}×${fmtVal(H, unit)} · Caliper ${cal}mm · Stroke ${strokePt}pt`;
       const calSw = Math.max(0.12, Math.min(0.18, cutSw));
       calibMarkup = `
-  <g id="CALIBRATION" font-family="Inter, sans-serif">
+  <g id="CALIBRATION" font-family="Inter">
     <!-- 30mm & 1 inch Dual Scale Verification Bar -->
     <rect x="${f(cx)}" y="${f(cy)}" width="${f(barW)}" height="5.5" fill="none" stroke="${scheme.dimAccent}" stroke-width="${calSw}" />
     <rect x="${f(cx)}" y="${f(cy)}" width="10" height="2.75" fill="${scheme.dimAccent}" />
     <rect x="${f(cx + 20)}" y="${f(cy)}" width="10" height="2.75" fill="${scheme.dimAccent}" />
     <line x1="${f(cx + inW)}" y1="${f(cy - 1.3)}" x2="${f(cx + inW)}" y2="${f(cy + 5.8)}" stroke="${scheme.inch}" stroke-width="${calSw}" />
-    <text x="${f(cx + inW)}" y="${f(cy - 1.9)}" fill="${scheme.inch}" font-family="Roboto Mono, monospace" font-size="2.3" font-weight="700" text-anchor="middle">1"</text>
-    <text x="${f(cx)}" y="${f(cy + 8.6)}" fill="${scheme.dimAccent}" font-family="Roboto Mono, monospace" font-size="2.5" font-weight="700">0</text>
-    <text x="${f(cx + barW)}" y="${f(cy + 8.6)}" fill="${scheme.dimAccent}" font-family="Roboto Mono, monospace" font-size="2.5" font-weight="700" text-anchor="end">30mm</text>
+    <text x="${f(cx + inW)}" y="${f(cy - 1.9)}" fill="${scheme.inch}" font-family="Roboto Mono" font-size="2.3" font-weight="700" text-anchor="middle">1"</text>
+    <text x="${f(cx)}" y="${f(cy + 8.6)}" fill="${scheme.dimAccent}" font-family="Roboto Mono" font-size="2.5" font-weight="700">0</text>
+    <text x="${f(cx + barW)}" y="${f(cy + 8.6)}" fill="${scheme.dimAccent}" font-family="Roboto Mono" font-size="2.5" font-weight="700" text-anchor="end">30mm</text>
     <!-- Print Scale & Legend -->
     <text x="${f(legendX)}" y="${f(cy + 2.4)}" fill="${scheme.dimAccent}" font-size="2.9" font-weight="700">PRINT AT 100% / ACTUAL SIZE (DO NOT FIT TO PAGE)</text>
     <text x="${f(legendX)}" y="${f(cy + 5.7)}" fill="${scheme.dimSub}" font-size="2.5" font-weight="500">${boxSpecText}  ·  ${scheme.specCut}  ·  ${scheme.specFold}${showBleed ? `  ·  ${scheme.specBleed}: ${bleedMm}mm Bleed` : ''}</text>
