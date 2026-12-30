@@ -1,253 +1,536 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="google-site-verification" content="hgCeyUtpAJscBs4iMAGOwGsks7_qC5PuYllgiBPliyA" />
-  <title>Free Tuck-End Box Dieline Generator (SVG &amp; mm/inch)</title>
-  <meta name="description" content="Generate print-ready tuck-end folding carton and gift box dielines in mm or inches. Red cut lines and blue dashed fold lines. Free browser-based SVG download." />
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f1115; color: #eef1f5; }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 32px 20px 60px; }
-    h1 { font-size: 28px; margin: 0 0 8px; }
-    .sub { color: #9aa3b2; font-size: 14px; margin: 0 0 24px; }
-    .grid { display: grid; grid-template-columns: 310px 1fr; gap: 20px; }
-    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
-    .card { background: #181b22; border: 1px solid #2a2f3a; border-radius: 12px; padding: 20px; }
-    .unit-toggle { display: flex; background: #0f1115; border: 1px solid #2a2f3a; border-radius: 8px; padding: 3px; margin-bottom: 14px; }
-    .unit-toggle button { flex: 1; padding: 7px 0; border: 0; border-radius: 6px; background: transparent; color: #9aa3b2; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .unit-toggle button.active { background: #38bdf8; color: #05131c; }
-    label { display: flex; justify-content: space-between; font-size: 12px; color: #9aa3b2; margin: 12px 0 4px; }
-    input[type="number"] { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #2a2f3a; background: #0f1115; color: #eef1f5; font-size: 14px; }
-    .dl-btn { width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 8px; background: #38bdf8; color: #05131c; font-weight: 700; font-size: 14px; cursor: pointer; }
-    .dl-btn:hover { opacity: 0.9; }
-    .note { font-size: 12px; color: #7e8797; margin-top: 12px; line-height: 1.5; }
-    .preview { background: #fff; border-radius: 10px; padding: 16px; min-height: 360px; display: flex; align-items: center; justify-content: center; overflow: auto; }
-    .preview svg { max-width: 100%; height: auto; }
-    .monetize-box { margin-top: 26px; border: 1px solid #2a2f3a; border-radius: 12px; background: #12161f; padding: 18px; text-align: center; }
-  </style>
+  <title>Tuck-End Box Dieline Generator — Micro Studio</title>
+  <meta name="description" content="Free print-ready RTE, STE &amp; 1-2-3 Snap-Lock Bottom folding carton dieline generator in mm or inches. Red cut lines, blue fold lines, green bleed &amp; 30mm/1&quot; scale bar. Download 1:1 Vector PDF, 300dpi JPG, Editable &amp; Outline SVG." />
+
+  <!-- Google Fonts: Inter & Roboto Mono + CJK UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Roboto+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Micro Studio UI v2.8 Core + Tool Styles -->
+  <link rel="stylesheet" href="css/micro-core.css?v=2.8" />
+  <link rel="stylesheet" href="css/tool.css?v=2.8" />
+
+  <!-- Export Libraries: jsPDF, svg2pdf.js (true vector PDF), opentype.js, JSZip -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/svg2pdf.js@2.5.0/dist/svg2pdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/opentype.js/1.3.4/opentype.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+
+  <!-- Core Shell & Export + Tool Scripts -->
+  <script src="js/micro-shell.js?v=2.8" defer></script>
+  <script src="js/micro-export.js?v=2.8" defer></script>
+  <script src="js/data.js?v=2.8" defer></script>
+  <script src="js/engine.js?v=2.8" defer></script>
+  <script src="js/app.js?v=2.8" defer></script>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Tuck-End Box Dieline Generator</h1>
-    <p class="sub">Generate exact folding carton &amp; gift box dielines (SVG) for print, packaging, and Illustrator. 100% browser-based — no uploads required.</p>
+  <div class="app" id="appRoot" data-ui-mode="basic">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <!-- 1. Micro Studio Brand Header -->
+      <div class="brand">
+        <div class="brand-top-row">
+          <div class="brand-studio">
+            <svg class="brand-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.2"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+            </svg>
+            <span class="brand-studio-name">Micro Studio</span>
+          </div>
+          <div class="brand-right">
+            <div class="lang-bar" id="langBar" aria-label="UI Language">
+              <button type="button" class="lang-btn active" data-lang="en" title="English">
+                <svg class="flag-svg" viewBox="0 0 18 12"><rect width="18" height="12" fill="#fff"/><g fill="#b91c1c"><rect y="0" width="18" height="1.2"/><rect y="2.4" width="18" height="1.2"/><rect y="4.8" width="18" height="1.2"/><rect y="7.2" width="18" height="1.2"/><rect y="9.6" width="18" height="1.2"/></g><rect width="8" height="6.4" fill="#1e3a8a"/><g fill="#fff"><circle cx="2" cy="1.8" r=".55"/><circle cx="4" cy="1.8" r=".55"/><circle cx="6" cy="1.8" r=".55"/><circle cx="3" cy="3.2" r=".55"/><circle cx="5" cy="3.2" r=".55"/><circle cx="2" cy="4.6" r=".55"/><circle cx="4" cy="4.6" r=".55"/><circle cx="6" cy="4.6" r=".55"/></g></svg>
+              </button>
+              <button type="button" class="lang-btn" data-lang="ko" title="한국어">
+                <svg class="flag-svg" viewBox="0 0 18 12"><rect width="18" height="12" fill="#fff"/><circle cx="9" cy="6" r="2.7" fill="#dc2626"/><path d="M9 6 A1.35 1.35 0 0 1 6.3 6 A2.7 2.7 0 0 0 11.7 6 A1.35 1.35 0 0 0 9 6 Z" fill="#1d4ed8"/><path d="M6.3 6 A2.7 2.7 0 0 0 11.7 6 A1.35 1.35 0 0 1 9 6 A1.35 1.35 0 0 0 6.3 6 Z" fill="#1d4ed8"/><g stroke="#111827" stroke-width="0.65"><line x1="3.4" y1="3.4" x2="5.1" y2="2.0"/><line x1="3.9" y1="4.0" x2="5.6" y2="2.6"/><line x1="12.9" y1="2.0" x2="14.6" y2="3.4"/><line x1="12.4" y1="2.6" x2="14.1" y2="4.0"/><line x1="3.4" y1="8.6" x2="5.1" y2="10.0"/><line x1="3.9" y1="8.0" x2="5.6" y2="9.4"/><line x1="12.9" y1="10.0" x2="14.6" y2="8.6"/><line x1="12.4" y1="9.4" x2="14.1" y2="8.0"/></g></svg>
+              </button>
+              <button type="button" class="lang-btn" data-lang="ja" title="日本語">
+                <svg class="flag-svg" viewBox="0 0 18 12"><rect width="18" height="12" fill="#fff"/><circle cx="9" cy="6" r="3.2" fill="#dc2626"/></svg>
+              </button>
+              <button type="button" class="lang-btn" data-lang="zh" title="中文">
+                <svg class="flag-svg" viewBox="0 0 18 12"><rect width="18" height="12" fill="#dc2626"/><polygon points="4.1,1.6 4.7,3.4 6.5,3.4 5.0,4.5 5.6,6.3 4.1,5.2 2.6,6.3 3.2,4.5 1.7,3.4 3.5,3.4" fill="#facc15"/><g fill="#facc15"><circle cx="7.8" cy="2.1" r=".5"/><circle cx="9.0" cy="3.3" r=".5"/><circle cx="9.0" cy="5.0" r=".5"/><circle cx="7.8" cy="6.1" r=".5"/></g></svg>
+              </button>
+            </div>
+            <span class="brand-divider" aria-hidden="true"></span>
+            <button type="button" class="theme-btn" id="btnThemeToggle" title="Toggle Dark / Light Mode" aria-label="Toggle Dark / Light Mode">
+              <svg class="icon-moon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 11.1A6.5 6.5 0 0 1 6.9 3.2a6.5 6.5 0 1 0 7.9 7.9Z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.1 1.1M13 13l1.1 1.1M14.1 3.9 13 5M5 13l-1.1 1.1"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="brand-title-block">
+          <h1 data-i18n="toolTitle">Tuck-End Box Dieline</h1>
+          <div class="brand-sub" data-i18n="brandSub">RTE · STE · 1-2-3 Bottom · Print-Ready Vector</div>
+        </div>
+      </div>
 
-    <div class="grid">
-      <div class="card">
-        <div class="unit-toggle" role="group" aria-label="Measurement Unit">
-          <button type="button" id="btnMm" class="active">mm</button>
-          <button type="button" id="btnIn">in (inch)</button>
+      <!-- 2. Title-Below Compact Promo Strip (Preserved Live Gumroad URL) -->
+      <div class="gumroad-promo">
+        <div class="promo-hook">
+          <strong data-i18n="promoHook">25+ Packaging Dieline Templates</strong>
+          <span class="promo-tag" data-i18n="promoTag">Cosmetic · Candle · Gift · SVG</span>
+        </div>
+        <div class="promo-actions">
+          <a href="https://kdhorizon20.gumroad.com/l/fcpsyr" target="_blank" rel="noopener noreferrer" class="promo-btn promo-btn-gumroad" data-i18n="btnGumroad">Dieline Pack · $3.99 →</a>
+          <a href="https://paypal.me/kdh8055" target="_blank" rel="noopener noreferrer" class="promo-btn promo-btn-paypal" data-i18n="btnPaypal">PayPal ♥</a>
+        </div>
+      </div>
+
+      <!-- 3. Chrome / Folder-Flap Mode Tabs -->
+      <div class="mode-tabs" id="modeTabs" role="tablist">
+        <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-val="basic" data-i18n="modeBasic">Basic Mode</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-val="detail" data-i18n="modeDetail">Detail Mode</button>
+      </div>
+
+      <!-- 4. Scrollable Controls -->
+      <div class="controls">
+        <!-- Live Flat-Size & Printer Sheet Fit Strip -->
+        <div class="fit-strip" id="fitStrip" data-status="ok" role="status">
+          <span class="fit-strip-left">
+            <span class="fit-dot" aria-hidden="true"></span>
+            <span id="fitMsg">Fits A4 &amp; Letter</span>
+          </span>
+          <span class="fit-metrics" id="fitMetrics">208×183mm</span>
         </div>
 
-        <label for="l"><span id="lblL">Length (mm)</span><span>L</span></label>
-        <input id="l" type="number" step="any" value="80" min="1" />
+        <div class="warn-strip" id="warnStrip" hidden role="alert"></div>
 
-        <label for="w"><span id="lblW">Width (mm)</span><span>W</span></label>
-        <input id="w" type="number" step="any" value="50" min="1" />
+        <!-- SECTION 1: PRESET & BOX STRUCTURE -->
+        <section class="section">
+          <div class="section-head">
+            <span class="section-label" data-i18n="sec1">1. Preset &amp; Box Structure</span>
+          </div>
 
-        <label for="h"><span id="lblH">Height (mm)</span><span>H</span></label>
-        <input id="h" type="number" step="any" value="120" min="1" />
+          <!-- Hybrid Picker (MicroShell.createPicker: exact 1호기/2호기 style) -->
+          <div class="micro-picker">
+            <button type="button" class="micro-picker-trigger" id="btnPresetPicker" aria-haspopup="listbox" aria-expanded="false">
+              <span class="micro-picker-main">
+                <span class="micro-picker-val">Small Product / Gift Box</span>
+                <span class="micro-picker-sub">60×38×82mm</span>
+              </span>
+              <svg class="micro-picker-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </button>
+          </div>
 
-        <label for="glue"><span id="lblGlue">Glue Flap (mm)</span></label>
-        <input id="glue" type="number" step="any" value="15" min="5" />
+          <!-- 3 Pictorial Box Structure Cards -->
+          <div class="field">
+            <label data-i18n="lblBoxStyle">Box Structure</label>
+            <div class="style-grid-3" id="styleGrid">
+              <button type="button" class="style-card active" data-val="rte" aria-pressed="true">
+                <svg viewBox="0 0 46 30" fill="none" aria-hidden="true">
+                  <rect x="6" y="10" width="34" height="10" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+                  <path d="M6 10V4.5Q6 3 7.8 3H15.2Q17 3 17 4.5V10" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M23 20V25.5Q23 27 24.8 27H32.2Q34 27 34 25.5V20" stroke="currentColor" stroke-width="1.2"/>
+                  <line x1="17" y1="10" x2="17" y2="20" stroke="currentColor" stroke-width="0.9" stroke-dasharray="1.6 1.2"/>
+                  <line x1="23" y1="10" x2="23" y2="20" stroke="currentColor" stroke-width="0.9" stroke-dasharray="1.6 1.2"/>
+                  <line x1="34" y1="10" x2="34" y2="20" stroke="currentColor" stroke-width="0.9" stroke-dasharray="1.6 1.2"/>
+                </svg>
+                <span class="style-card-label" data-i18n="styleRte">Reverse Tuck</span>
+              </button>
+              <button type="button" class="style-card" data-val="ste" aria-pressed="false">
+                <svg viewBox="0 0 46 30" fill="none" aria-hidden="true">
+                  <rect x="6" y="10" width="34" height="10" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+                  <path d="M6 10V4.5Q6 3 7.8 3H15.2Q17 3 17 4.5V10" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M6 20V25.5Q6 27 7.8 27H15.2Q17 27 17 25.5V20" stroke="currentColor" stroke-width="1.2"/>
+                  <line x1="17" y1="10" x2="17" y2="20" stroke="currentColor" stroke-width="0.9" stroke-dasharray="1.6 1.2"/>
+                  <line x1="23" y1="10" x2="23" y2="20" stroke="currentColor" stroke-width="0.9" stroke-dasharray="1.6 1.2"/>
+                  <line x1="34" y1="10" x2="34" y2="20" stroke="currentColor" stroke-width="0.9" stroke-dasharray="1.6 1.2"/>
+                </svg>
+                <span class="style-card-label" data-i18n="styleSte">Straight Tuck</span>
+              </button>
+              <button type="button" class="style-card" data-val="slb" aria-pressed="false">
+                <svg viewBox="0 0 46 30" fill="none" aria-hidden="true">
+                  <rect x="6" y="10" width="34" height="10" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+                  <path d="M6 10V4.5Q6 3 7.8 3H15.2Q17 3 17 4.5V10" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M6 20V24H9V27H14V24H17V20M17 20V25L21 25L23 23V20M23 20V25L26 26H31L34 25V20M34 20V23L36 25L40 25V20" stroke="currentColor" stroke-width="1.1"/>
+                  <line x1="17" y1="10" x2="17" y2="20" stroke="currentColor" stroke-width="0.9" stroke-dasharray="1.6 1.2"/>
+                  <line x1="23" y1="10" x2="23" y2="20" stroke="currentColor" stroke-width="0.9" stroke-dasharray="1.6 1.2"/>
+                  <line x1="34" y1="10" x2="34" y2="20" stroke="currentColor" stroke-width="0.9" stroke-dasharray="1.6 1.2"/>
+                </svg>
+                <span class="style-card-label" data-i18n="styleSlb">1-2-3 Bottom</span>
+              </button>
+            </div>
+          </div>
 
-        <label for="tuck"><span id="lblTuck">Tuck Flap (mm)</span></label>
-        <input id="tuck" type="number" step="any" value="15" min="5" />
+          <div class="field">
+            <label data-i18n="lblUnit">Unit</label>
+            <div class="seg" id="segUnit">
+              <button type="button" data-val="mm" class="active">mm</button>
+              <button type="button" data-val="in">in (inch)</button>
+            </div>
+          </div>
+        </section>
 
-        <button class="dl-btn" id="dl">Download Dieline SVG</button>
-        <div class="note">Red solid (#ff0000) = Cut Line · Blue dashed (#0055ff) = Fold/Crease Line. Ready for Adobe Illustrator, Inkscape, Cricut &amp; print shops.</div>
+        <!-- SECTION 2: DIMENSIONS & FLAPS -->
+        <section class="section">
+          <div class="section-head">
+            <span class="section-label" data-i18n="sec2">2. Dimensions &amp; Flaps</span>
+          </div>
+
+          <div class="dim-stack">
+            <div class="num-stepper">
+              <label class="dim-prefix-wrap" for="numL">
+                <span class="dim-prefix"><span class="dim-axis">L</span><span data-i18n="lblLength">Length</span></span>
+                <input type="number" id="numL" min="18" max="350" step="1" value="60" />
+                <span class="num-unit unit-dyn">mm</span>
+              </label>
+              <button type="button" class="step-btn" data-step="-1" aria-label="Decrease Length">−</button>
+              <button type="button" class="step-btn" data-step="1" aria-label="Increase Length">+</button>
+            </div>
+
+            <div class="num-stepper">
+              <label class="dim-prefix-wrap" for="numW">
+                <span class="dim-prefix"><span class="dim-axis">W</span><span data-i18n="lblWidth">Width</span></span>
+                <input type="number" id="numW" min="14" max="260" step="1" value="38" />
+                <span class="num-unit unit-dyn">mm</span>
+              </label>
+              <button type="button" class="step-btn" data-step="-1" aria-label="Decrease Width">−</button>
+              <button type="button" class="step-btn" data-step="1" aria-label="Increase Width">+</button>
+            </div>
+
+            <div class="num-stepper">
+              <label class="dim-prefix-wrap" for="numH">
+                <span class="dim-prefix"><span class="dim-axis">H</span><span data-i18n="lblHeight">Height</span></span>
+                <input type="number" id="numH" min="22" max="420" step="1" value="82" />
+                <span class="num-unit unit-dyn">mm</span>
+              </label>
+              <button type="button" class="step-btn" data-step="-1" aria-label="Decrease Height">−</button>
+              <button type="button" class="step-btn" data-step="1" aria-label="Increase Height">+</button>
+            </div>
+
+            <!-- Detail-Mode Flap & Paperboard Tuning -->
+            <div class="num-stepper detail-only">
+              <label class="dim-prefix-wrap" for="numGlue">
+                <span class="dim-prefix"><span data-i18n="lblGlue">Glue Flap</span></span>
+                <input type="number" id="numGlue" min="8" max="35" step="1" value="12" />
+                <span class="num-unit unit-dyn">mm</span>
+              </label>
+              <button type="button" class="step-btn" data-step="-1" aria-label="Decrease Glue Flap">−</button>
+              <button type="button" class="step-btn" data-step="1" aria-label="Increase Glue Flap">+</button>
+            </div>
+
+            <div class="num-stepper detail-only">
+              <label class="dim-prefix-wrap" for="numTuck">
+                <span class="dim-prefix"><span data-i18n="lblTuck">Tuck Flap</span></span>
+                <input type="number" id="numTuck" min="8" max="38" step="1" value="12" />
+                <span class="num-unit unit-dyn">mm</span>
+              </label>
+              <button type="button" class="step-btn" data-step="-1" aria-label="Decrease Tuck Flap">−</button>
+              <button type="button" class="step-btn" data-step="1" aria-label="Increase Tuck Flap">+</button>
+            </div>
+
+            <div class="num-stepper detail-only">
+              <label class="dim-prefix-wrap" for="numDustRatio">
+                <span class="dim-prefix"><span data-i18n="lblDustRatio">Dust Flap</span></span>
+                <input type="number" id="numDustRatio" min="45" max="85" step="5" value="65" />
+                <span class="num-unit">%</span>
+              </label>
+              <button type="button" class="step-btn" data-step="-1" aria-label="Decrease Dust Ratio">−</button>
+              <button type="button" class="step-btn" data-step="1" aria-label="Increase Dust Ratio">+</button>
+            </div>
+
+            <div class="num-stepper detail-only">
+              <label class="dim-prefix-wrap" for="numCaliper">
+                <span class="dim-prefix"><span data-i18n="lblCaliper">Paper Thick</span></span>
+                <input type="number" id="numCaliper" min="0.2" max="1.2" step="0.05" value="0.4" />
+                <span class="num-unit">mm</span>
+              </label>
+              <button type="button" class="step-btn" data-step="-1" aria-label="Decrease Paper Thickness">−</button>
+              <button type="button" class="step-btn" data-step="1" aria-label="Increase Paper Thickness">+</button>
+            </div>
+
+            <div class="num-stepper detail-only">
+              <label class="dim-prefix-wrap" for="numBleed">
+                <span class="dim-prefix"><span data-i18n="lblBleedMm">Bleed Width</span></span>
+                <input type="number" id="numBleed" min="1.5" max="6.0" step="0.5" value="3.0" />
+                <span class="num-unit">mm</span>
+              </label>
+              <button type="button" class="step-btn" data-step="-1" aria-label="Decrease Bleed">−</button>
+              <button type="button" class="step-btn" data-step="1" aria-label="Increase Bleed">+</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: PRINT GUIDES & LAYERS -->
+        <section class="section">
+          <div class="section-head">
+            <span class="section-label" data-i18n="sec3">3. Print Guides &amp; Layers</span>
+          </div>
+
+          <div class="field detail-only">
+            <label data-i18n="lblStrokePt">Line Weight (Illustrator)</label>
+            <div class="seg" id="segStrokePt">
+              <button type="button" data-val="0.25">0.25pt</button>
+              <button type="button" data-val="0.5" class="active">0.5pt</button>
+              <button type="button" data-val="0.75">0.75pt</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label data-i18n="lblColorScheme">Line Colors</label>
+            <div class="seg" id="segColorScheme">
+              <button type="button" data-val="standard" class="active" data-i18n="optColorStd">Standard</button>
+              <button type="button" data-val="print" data-i18n="optColorPrint">Print CMYK</button>
+              <button type="button" data-val="mono" data-i18n="optColorMono">Mono</button>
+            </div>
+          </div>
+
+          <div class="field detail-only">
+            <label data-i18n="lblPaperGuide">Printer Sheet Overlay</label>
+            <div class="seg" id="segPaperGuide">
+              <button type="button" data-val="none" class="active" data-i18n="optNone">Off</button>
+              <button type="button" data-val="a4" data-i18n="optA4">A4</button>
+              <button type="button" data-val="letter" data-i18n="optLetter">Letter</button>
+              <button type="button" data-val="a3" data-i18n="optA3">A3</button>
+            </div>
+          </div>
+
+          <div class="check-list">
+            <label class="check-row">
+              <input type="checkbox" id="chkBleed" checked />
+              <span class="check-row-text check-row-with-swatch"><span class="chk-dash-swatch" aria-hidden="true"></span><span data-i18n="chkBleed">Bleed Line</span></span>
+            </label>
+            <label class="check-row detail-only">
+              <input type="checkbox" id="chkThumbNotch" checked />
+              <span class="check-row-text" data-i18n="chkThumbNotch">Thumb Opening Notch (Half-Circle)</span>
+            </label>
+            <label class="check-row detail-only">
+              <input type="checkbox" id="chkFrictionLock" checked />
+              <span class="check-row-text" data-i18n="chkFrictionLock">Friction Tuck Slits &amp; Dust Relief</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chkDims" checked />
+              <span class="check-row-text" data-i18n="chkDims">Dimension Callouts</span>
+              <span class="check-row-tag">L/W/H</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chkLabels" checked />
+              <span class="check-row-text" data-i18n="chkLabels">Panel Labels (Front / Back / Side)</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chkCalib" checked />
+              <span class="check-row-text" data-i18n="chkCalib">30mm / 1" Scale Bar &amp; 100% Guide</span>
+              <span class="check-row-tag">100%</span>
+            </label>
+          </div>
+
+          <div class="layer-legend" aria-label="SVG Layer Color Legend">
+            <span class="legend-item"><span class="legend-swatch cut"></span><span data-i18n="legendCut">Cut</span></span>
+            <span class="legend-item"><span class="legend-swatch fold"></span><span data-i18n="legendFold">Fold</span></span>
+            <span class="legend-item"><span class="legend-swatch bleed"></span><span data-i18n="legendBleed">Bleed</span></span>
+          </div>
+        </section>
+
+        <!-- Bottom-Center Subtle Monochrome Studio Watermark -->
+        <div class="sidebar-watermark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3.2"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+          <span>MICRO STUDIO</span>
+        </div>
       </div>
+    </aside>
 
-      <div class="card">
-        <div class="preview" id="preview"></div>
-      </div>
+    <!-- MOBILE EDIT MODE: Full-Width Envelope-Flap Trigger -->
+    <div class="mobile-preview-dock">
+      <button type="button" class="mobile-flap-trigger" id="btnMobilePreviewOpen">
+        <span class="mobile-flap-label">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 8 5.5l5 5"/></svg>
+          <span data-i18n="btnPreview">Preview Dieline</span>
+        </span>
+      </button>
     </div>
 
-    <!-- Future AdSense / Gumroad slot -->
-    <div class="monetize-box">
-      <div style="font-size:15px; font-weight:700; color:#eef1f5; margin-bottom:6px;">
-        Need 25+ Packaging Dieline Templates? Or Support This Tool
+    <!-- RIGHT PREVIEW WORKSPACE -->
+    <main class="workspace">
+      <!-- Mobile Row 1: Envelope-Flap Back to Edit -->
+      <button type="button" class="mobile-sheet-flap-bar" id="btnMobilePreviewClose">
+        <span class="flap-edit-row">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6 8 11l5-5"/></svg>
+          <span data-i18n="btnBackEdit">Back to Edit</span>
+        </span>
+      </button>
+
+      <!-- Desktop 3-Zone Unified Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="tool-group-compact">
+            <button type="button" class="btn btn-reset" id="btnReset" data-i18n="btnReset">Reset</button>
+            <button type="button" class="btn" id="btnSaveJson" data-i18n="btnSave">Save</button>
+            <button type="button" class="btn" id="btnLoadJson" data-i18n="btnLoad">Load</button>
+            <input type="file" id="fileLoadJson" accept=".json,application/json" style="display:none;" />
+          </div>
+        </div>
+
+        <div class="toolbar-center">
+          <span class="page-info" id="pageInfo">RTE · 60×38×82mm</span>
+          <span class="toolbar-fit-badge" id="toolbarFitBadge" data-status="ok">✓ Fits A4 &amp; Letter</span>
+          <div class="page-pills" id="pagePills" hidden></div>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="tool-group-compact">
+            <button type="button" class="btn zoom-btn active" id="btnZoomFit" title="Fit to view">Fit</button>
+            <button type="button" class="btn zoom-btn" id="btnZoom100" title="Zoom to 100%">100%</button>
+            <button type="button" class="btn icon-only" id="btnZoomOut" title="Zoom Out">−</button>
+            <button type="button" class="btn icon-only" id="btnZoomIn" title="Zoom In">+</button>
+            <span class="val-tag zoom-tag" id="zoomLabel">100%</span>
+          </div>
+          <div class="divider-v"></div>
+          <button type="button" class="btn primary" id="btnOpenDownload">
+            <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+            <span data-i18n="btnDownload">Download</span>
+          </button>
+        </div>
       </div>
-      <div style="font-size:13px; color:#9aa3b2; margin-bottom:14px;">
-        Get cosmetic, candle, perfume, gift, and shipping box dielines in one ready-to-print SVG pack.
+
+      <div class="canvas-scroll" id="canvasScroll"></div>
+
+      <!-- Mobile Bottom Action Bar -->
+      <div class="mobile-preview-footer">
+        <div class="mobile-footer-utils">
+          <button type="button" class="btn btn-reset" id="btnMobileReset" data-i18n="btnReset">Reset</button>
+          <button type="button" class="btn" id="btnMobileSave" data-i18n="btnSave">Save</button>
+          <button type="button" class="btn" id="btnMobileLoad" data-i18n="btnLoad">Load</button>
+        </div>
+        <button type="button" class="btn primary mobile-footer-download" id="btnMobileDownload">
+          <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+          <span data-i18n="btnDownload">Download</span>
+        </button>
       </div>
-      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-        <a href="https://kdhorizon20.gumroad.com/l/fcpsyr" target="_blank" rel="noopener"
-           style="display:inline-block; padding:10px 18px; border-radius:8px; background:#ff90e8; color:#111; font-weight:700; font-size:14px; text-decoration:none;">
-          Get 25+ Dieline Templates ($3.99) &rarr;
-        </a>
-        <a href="https://paypal.me/kdh8055" target="_blank" rel="noopener"
-           style="display:inline-block; padding:10px 18px; border-radius:8px; background:#0070ba; color:#fff; font-weight:700; font-size:14px; text-decoration:none;">
-          Tip via PayPal &rarr;
-        </a>
+    </main>
+  </div>
+
+  <!-- UNIFIED 4-FORMAT DOWNLOAD MODAL + GET USED FREE FONTS + BONUS CONVERSION FOOTER -->
+  <div class="modal-backdrop" id="downloadModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
+      <div class="modal-head">
+        <h2 id="dlModalTitle" data-i18n="dlModalTitle">Download Box Dieline</h2>
+        <button type="button" class="modal-close" data-close="downloadModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="scope-banner" id="dlScopeBanner"></div>
+
+        <!-- 1. PDF -->
+        <div class="option-card">
+          <div class="option-title-row">
+            <h3 data-i18n="dlPdfTitle">1. Print-Ready PDF (1:1 Vector)</h3>
+            <span class="mini-badge">Vector 1:1</span>
+          </div>
+          <p data-i18n="dlPdfDesc">True-scale vector cut &amp; crease lines. Print at "Actual Size (100%)" and check the 30mm / 1" scale bar.</p>
+          <div class="option-actions">
+            <button type="button" class="btn primary" id="btnDlPdf">
+              <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+              <span data-i18n="dlPdfBtn">Download PDF</span>
+            </button>
+          </div>
+          <div class="status-note" id="pdfStatus" style="display:none;"></div>
+        </div>
+
+        <!-- 2. JPG -->
+        <div class="option-card">
+          <div class="option-title-row">
+            <h3 data-i18n="dlJpgTitle">2. JPG Preview Image (300dpi)</h3>
+            <span class="mini-badge">300 DPI</span>
+          </div>
+          <p data-i18n="dlJpgDesc">High-resolution white-background blueprint image for client approval, mockups, or quick reference.</p>
+          <div class="option-actions">
+            <button type="button" class="btn primary" id="btnDlJpg">
+              <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+              <span data-i18n="dlJpgBtn">Download JPG</span>
+            </button>
+          </div>
+          <div class="status-note" id="jpgStatus" style="display:none;"></div>
+        </div>
+
+        <!-- 3. Editable SVG + Get Used Free Fonts -->
+        <div class="option-card">
+          <div class="option-title-row">
+            <h3 data-i18n="svgEditTitle">3. Editable Text SVG (Layered CAD)</h3>
+            <span class="mini-badge">mm Vector</span>
+          </div>
+          <p data-i18n="svgEditDesc">True mm scale, transparent artboard, separated CUT / FOLD / BLEED layers for Illustrator, Inkscape &amp; Cricut.</p>
+          <div class="option-actions">
+            <button type="button" class="btn primary" id="btnSvgEditable">
+              <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+              <span data-i18n="svgEditBtn">Download Editable SVG</span>
+            </button>
+            <button type="button" class="btn" id="btnGetFonts" data-i18n="btnGetFonts">Get Used Free Fonts</button>
+          </div>
+          <div class="status-note" id="svgEditStatus" style="display:none;"></div>
+        </div>
+
+        <!-- 4. Outline Path SVG -->
+        <div class="option-card">
+          <div class="option-title-row">
+            <h3 data-i18n="svgOutlineTitle">4. Outline Path SVG (Zero Missing Fonts)</h3>
+            <span class="mini-badge">100% Vector</span>
+          </div>
+          <p data-i18n="svgOutlineDesc">All labels &amp; dimensions converted to vector paths — opens identically in print shops &amp; cutters.</p>
+          <div class="option-actions">
+            <button type="button" class="btn primary" id="btnSvgOutline">
+              <svg class="dl-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
+              <span data-i18n="svgOutlineBtn">Download Outline SVG</span>
+            </button>
+          </div>
+          <div class="status-note" id="svgOutlineStatus" style="display:none;"></div>
+        </div>
+
+        <!-- Bonus Conversion Footer (Preserved Live Gumroad URL) -->
+        <div class="modal-promo-footer">
+          <div class="modal-promo-text">
+            <strong data-i18n="modalPromoTitle">25+ Packaging Dieline Template Pack</strong><br />
+            <span data-i18n="modalPromoSub">Cosmetic, Candle, Perfume, Gift &amp; Retail Boxes — Ready-to-Print Vector SVGs</span>
+          </div>
+          <div class="modal-promo-links">
+            <a href="https://kdhorizon20.gumroad.com/l/fcpsyr" target="_blank" rel="noopener noreferrer" class="promo-btn promo-btn-gumroad" data-i18n="modalPromoBtn">Dieline Pack →</a>
+            <a href="https://paypal.me/kdh8055" target="_blank" rel="noopener noreferrer" class="promo-btn promo-btn-paypal" data-i18n="btnPaypal">PayPal ♥</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <script>
-    const MM_PER_IN = 25.4;
-    let unit = "mm";
+  <!-- USED FREE FONTS MODAL -->
+  <div class="modal-backdrop" id="fontsModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="fontsModalTitle">
+      <div class="modal-head">
+        <h2 id="fontsModalTitle" data-i18n="fontsModalTitle">Get Used Free Google Fonts</h2>
+        <button type="button" class="modal-close" data-close="fontsModal">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-msg" data-i18n="fontsModalHint" style="margin-bottom:10px;">Install these free fonts on your computer so Editable SVG labels &amp; dimensions open identically in Illustrator or Figma.</p>
+        <div class="fonts-group-label" data-i18n="fontsUsedLabel">Used in Current Dieline</div>
+        <div class="font-list" id="fontsUsedList"></div>
+      </div>
+    </div>
+  </div>
 
-    const inputs = {
-      l: document.getElementById("l"),
-      w: document.getElementById("w"),
-      h: document.getElementById("h"),
-      glue: document.getElementById("glue"),
-      tuck: document.getElementById("tuck")
-    };
-    const btnMm = document.getElementById("btnMm");
-    const btnIn = document.getElementById("btnIn");
-    const previewEl = document.getElementById("preview");
+  <!-- CUSTOM CONFIRM MODAL -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal modal-confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-head">
+        <h2 id="confirmTitle">Notice</h2>
+        <button type="button" class="modal-close" id="btnConfirmClose">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-msg" id="confirmMessage"></p>
+        <div class="confirm-actions">
+          <button type="button" class="btn" id="btnConfirmCancel">Cancel</button>
+          <button type="button" class="btn primary" id="btnConfirmOk">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    function setUnit(nextUnit) {
-      if (unit === nextUnit) return;
-      const factor = nextUnit === "in" ? (1 / MM_PER_IN) : MM_PER_IN;
-      Object.values(inputs).forEach(el => {
-        const val = parseFloat(el.value);
-        if (!isNaN(val)) {
-          el.value = (val * factor).toFixed(nextUnit === "in" ? 2 : 1).replace(/\.0$/, "");
-        }
-      });
-      unit = nextUnit;
-      btnMm.classList.toggle("active", unit === "mm");
-      btnIn.classList.toggle("active", unit === "in");
-      const u = unit === "in" ? "in" : "mm";
-      document.getElementById("lblL").textContent = `Length (${u})`;
-      document.getElementById("lblW").textContent = `Width (${u})`;
-      document.getElementById("lblH").textContent = `Height (${u})`;
-      document.getElementById("lblGlue").textContent = `Glue Flap (${u})`;
-      document.getElementById("lblTuck").textContent = `Tuck Flap (${u})`;
-      render();
-    }
-
-    btnMm.addEventListener("click", () => setUnit("mm"));
-    btnIn.addEventListener("click", () => setUnit("in"));
-
-    function toMm(val) {
-      const n = parseFloat(val) || 0;
-      return unit === "in" ? n * MM_PER_IN : n;
-    }
-
-    function buildDielineSVG() {
-      const L = Math.max(15, toMm(inputs.l.value));
-      const W = Math.max(15, toMm(inputs.w.value));
-      const H = Math.max(20, toMm(inputs.h.value));
-      const g = Math.max(8, toMm(inputs.glue.value));
-      const tf = Math.max(8, toMm(inputs.tuck.value));
-      const dustH = Math.min(W * 0.72, L * 0.7);
-      const pad = 12;
-
-      const x0 = pad + g;
-      const x1 = x0 + L;
-      const x2 = x1 + W;
-      const x3 = x2 + L;
-      const x4 = x3 + W;
-
-      const yTop = pad + tf + W;
-      const yBot = yTop + H;
-
-      const totalW = x4 + pad;
-      const totalH = yBot + W + tf + pad;
-
-      // Outer Cut Path (Simplified straight tuck-end carton)
-      const cut = [
-        // Top side left to right
-        `M ${x0} ${yTop}`,
-        // Top main flap + tuck on Panel 1 (x0..x1)
-        `L ${x0} ${yTop - W}`,
-        `L ${x0 + 4} ${yTop - W - tf}`,
-        `L ${x1 - 4} ${yTop - W - tf}`,
-        `L ${x1} ${yTop - W}`,
-        `L ${x1} ${yTop}`,
-        // Top dust flap on Panel 2 (x1..x2)
-        `L ${x1 + 3} ${yTop - dustH}`,
-        `L ${x2 - 3} ${yTop - dustH}`,
-        `L ${x2} ${yTop}`,
-        // Panel 3 top straight
-        `L ${x3} ${yTop}`,
-        // Top dust flap on Panel 4 (x3..x4)
-        `L ${x3 + 3} ${yTop - dustH}`,
-        `L ${x4 - 3} ${yTop - dustH}`,
-        `L ${x4} ${yTop}`,
-        // Right edge down
-        `L ${x4} ${yBot}`,
-        // Bottom dust flap on Panel 4 (x3..x4)
-        `L ${x4 - 3} ${yBot + dustH}`,
-        `L ${x3 + 3} ${yBot + dustH}`,
-        `L ${x3} ${yBot}`,
-        // Bottom main flap + tuck on Panel 3 (x2..x3)
-        `L ${x3} ${yBot + W}`,
-        `L ${x3 - 4} ${yBot + W + tf}`,
-        `L ${x2 + 4} ${yBot + W + tf}`,
-        `L ${x2} ${yBot + W}`,
-        `L ${x2} ${yBot}`,
-        // Bottom dust flap on Panel 2 (x1..x2)
-        `L ${x2 - 3} ${yBot + dustH}`,
-        `L ${x1 + 3} ${yBot + dustH}`,
-        `L ${x1} ${yBot}`,
-        // Panel 1 bottom straight
-        `L ${x0} ${yBot}`,
-        // Left glue flap
-        `L ${x0 - g} ${yBot - 6}`,
-        `L ${x0 - g} ${yTop + 6}`,
-        `Z`
-      ].join(" ");
-
-      const folds = [
-        // Vertical folds
-        `<line x1="${x0}" y1="${yTop}" x2="${x0}" y2="${yBot}" />`,
-        `<line x1="${x1}" y1="${yTop}" x2="${x1}" y2="${yBot}" />`,
-        `<line x1="${x2}" y1="${yTop}" x2="${x2}" y2="${yBot}" />`,
-        `<line x1="${x3}" y1="${yTop}" x2="${x3}" y2="${yBot}" />`,
-        // Horizontal folds (top)
-        `<line x1="${x0}" y1="${yTop}" x2="${x4}" y2="${yTop}" />`,
-        `<line x1="${x0}" y1="${yTop - W}" x2="${x1}" y2="${yTop - W}" />`,
-        // Horizontal folds (bottom)
-        `<line x1="${x0}" y1="${yBot}" x2="${x4}" y2="${yBot}" />`,
-        `<line x1="${x2}" y1="${yBot + W}" x2="${x3}" y2="${yBot + W}" />`
-      ].join("\n    ");
-
-      const fs = Math.max(4, Math.min(9, Math.min(L, W, H) * 0.14));
-      const labels = [
-        `<text x="${x0 - g/2}" y="${yTop + H/2}" font-size="${(fs*0.7).toFixed(1)}" transform="rotate(-90 ${x0 - g/2} ${yTop + H/2})">GLUE</text>`,
-        `<text x="${x0 + L/2}" y="${yTop + H/2 + fs*0.3}">FRONT</text>`,
-        `<text x="${x1 + W/2}" y="${yTop + H/2 + fs*0.3}">SIDE</text>`,
-        `<text x="${x2 + L/2}" y="${yTop + H/2 + fs*0.3}">BACK</text>`,
-        `<text x="${x3 + W/2}" y="${yTop + H/2 + fs*0.3}">SIDE</text>`
-      ].join("\n    ");
-
-      return `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW.toFixed(1)}mm" height="${totalH.toFixed(1)}mm" viewBox="0 0 ${totalW.toFixed(1)} ${totalH.toFixed(1)}">
-  <g id="CUT_LINES" fill="none" stroke="#ff0000" stroke-width="0.4">
-    <path d="${cut}" />
-  </g>
-  <g id="FOLD_LINES" fill="none" stroke="#0055ff" stroke-width="0.35" stroke-dasharray="2.5,1.8">
-    ${folds}
-  </g>
-  <g id="LABELS" fill="#0055ff" font-family="sans-serif" font-size="${fs.toFixed(1)}" text-anchor="middle">
-    ${labels}
-  </g>
-</svg>`;
-    }
-
-    function render() {
-      previewEl.innerHTML = buildDielineSVG();
-    }
-
-    Object.values(inputs).forEach(el => el.addEventListener("input", render));
-    render();
-
-    document.getElementById("dl").addEventListener("click", () => {
-      const svg = buildDielineSVG();
-      const blob = new Blob([svg], { type: "image/svg+xml" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      const l = Math.round(toMm(inputs.l.value));
-      const w = Math.round(toMm(inputs.w.value));
-      const h = Math.round(toMm(inputs.h.value));
-      a.download = `tuck-box-dieline-${l}x${w}x${h}mm.svg`;
-      a.click();
-    });
-  </script>
+  <div class="toast" id="toast"></div>
 </body>
 </html>
