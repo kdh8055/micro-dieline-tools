@@ -73,21 +73,21 @@
     a3:     { id: 'a3',     label: 'A3',        w: 420.0, h: 297.0, margin: 10 }
   };
 
-  /* Built-in Free Google Fonts used in SVG labels & dimensions */
+  /* Built-in Free Google Fonts used in SVG labels & dimensions (100% Free SIL OFL) */
   DL.FONT_META = {
     'Inter': {
       label: 'Inter',
       sample: 'Panel Labels & Print Guide (BACK · FRONT · 100%)',
       page: 'https://fonts.google.com/specimen/Inter',
-      url400: 'https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.woff',
-      url700: 'https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-700-normal.woff'
+      url400: 'https://cdn.jsdelivr.net/npm/@fontsource/inter@5/files/inter-latin-400-normal.woff',
+      url700: 'https://cdn.jsdelivr.net/npm/@fontsource/inter@5/files/inter-latin-700-normal.woff'
     },
     'Roboto Mono': {
       label: 'Roboto Mono',
       sample: 'Engineering Dimensions (FLAT W 208mm · 30mm)',
       page: 'https://fonts.google.com/specimen/Roboto+Mono',
-      url400: 'https://cdn.jsdelivr.net/fontsource/fonts/roboto-mono@latest/latin-400-normal.woff',
-      url700: 'https://cdn.jsdelivr.net/fontsource/fonts/roboto-mono@latest/latin-700-normal.woff'
+      url400: 'https://cdn.jsdelivr.net/npm/@fontsource/roboto-mono@5/files/roboto-mono-latin-400-normal.woff',
+      url700: 'https://cdn.jsdelivr.net/npm/@fontsource/roboto-mono@5/files/roboto-mono-latin-700-normal.woff'
     }
   };
 
